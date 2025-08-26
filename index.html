@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НейроКлюч | Зроби крок до життя своєї мрії</title>
+    <style>
+        /* --- Глобальні стилі --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+        :root {
+            --primary-color: #E63946;
+            --secondary-color: #457B9D;
+            --dark-color: #1D3557;
+            --light-color: #F1FAEE;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .img-fluid {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* --- Навігація / Хедер --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .logo img {
+            height: 100px;
+        }
+
+        .lang-switcher button {
+            background: none;
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 8px 15px;
+            margin-left: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switcher button.active,
+        .lang-switcher button:hover {
+            background-color: var(--secondary-color);
+            color: #fff;
+        }
+
+        /* --- Герой секція --- */
+        .hero {
+            background-color: var(--light-color);
+            text-align: center;
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .hero h1 {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero .hero-image {
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background-color: #d62839;
+        }
+
+        /* --- Проблема та Рішення --- */
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .problem-solution .box {
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .problem-solution .problem {
+            background-color: #fff3f3;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .problem-solution .solution {
+            background-color: #f0f7ff;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        /* --- Автор та Методика --- */
+        .author-method {
+            background-color: var(--light-color);
+        }
+
+        .author-method .grid-item {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .author-method .grid-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .author-method .grid-item.reverse {
+            grid-template-columns: 2fr 1fr;
+        }
+
+        .author-method img {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Що ти отримаєш --- */
+        .what-you-get {
+            text-align: center;
+        }
+
+        .benefits-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .benefit-item {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            flex-basis: 300px;
+            text-align: left;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .benefit-item h3 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- Чому 77 грн --- */
+        .why-price {
+            background-color: var(--dark-color);
+            color: #fff;
+            text-align: center;
+        }
+
+        .why-price h2 {
+            color: var(--light-color);
+        }
+
+        .why-price p {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- Відгуки --- */
+        .testimonials {
+            text-align: center;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .review-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .review-card p {
+            font-style: italic;
+        }
+
+        .review-card .author {
+            font-weight: bold;
+            margin-top: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* --- Фінальний заклик --- */
+        .final-cta {
+            background: linear-gradient(45deg, var(--secondary-color), var(--dark-color));
+            color: #fff;
+            text-align: center;
+            border-radius: 20px;
+            margin: 40px auto;
+        }
+
+        .final-cta h2,
+        .final-cta p {
+            color: #fff;
+        }
+
+        .final-cta .cta-button-secondary {
+            background: none;
+            border: 2px solid var(--light-color);
+            color: var(--light-color);
+            margin-top: 20px;
+            font-size: 1rem;
+            padding: 10px 25px;
+        }
+
+        .final-cta .cta-button-secondary:hover {
+            background: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        /* --- Футер --- */
+        .footer {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-links a {
+            color: var(--light-color);
+            margin: 0 15px;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Адаптивність --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .problem-solution {
+                grid-template-columns: 1fr;
+            }
+
+            .author-method .grid-item,
+            .author-method .grid-item.reverse {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .author-method img {
+                max-width: 250px;
+                margin: 0 auto 20px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo_NK.png" alt="Логотип НК">
+            </div>
+            <div class="lang-switcher">
+                <button id="lang-ua" class="active">Українська</button>
+                <button id="lang-ru">Русский</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 data-lang-ua="Зроби крок до життя своєї мрії!" data-lang-ru="Сделай шаг к жизни своей мечты!">Зроби
+                    крок до життя своєї мрії!</h1>
+                <p data-lang-ua="Отримай персональний НейроКлюч, щоб розблокувати свій потенціал і запустити системні зміни"
+                    data-lang-ru="Получи персональный НейроКлюч, чтобы разблокировать свой потенциал и запустить системные изменения">
+                    Отримай персональний НейроКлюч, щоб розблокувати свій потенціал і запустити системні зміни</p>
+                <div class="hero-image">
+                    <img src="images/hero-image.png" alt="Ключ до мрії" class="img-fluid">
+                </div>
+                <a href="#final-cta" class="cta-button" data-lang-ua="Розблокувати свій потенціал"
+                    data-lang-ru="Разблокировать свой потенциал">Розблокувати свій потенціал</a>
+            </div>
+        </section>
+
+        <section>
+            <div class="container problem-solution">
+                <div class="box problem">
+                    <h3 data-lang-ua="Проблема" data-lang-ru="Проблема">Проблема</h3>
+                    <p data-lang-ua="Чи відчуваєш ти, що живеш „на автоматі“? Ти багато робиш, але не бачиш реальних результатів? Можливо, ти хочеш більше грошей, гармонійних стосунків або кращого самопочуття, але не знаєш, з чого почати."
+                        data-lang-ru="Чувствуешь ли ты, что живешь „на автомате“? Ты много делаешь, но не видишь реальных результатов? Возможно, ты хочешь больше денег, гармоничных отношений или лучшего самочувствия, но не знаешь, с чего начать.">
+                        Чи відчуваєш ти, що живеш „на автоматі“? Ти багато робиш, але не бачиш реальних результатів?
+                        Можливо, ти хочеш більше грошей, гармонійних стосунків або кращого самопочуття, але не знаєш, з
+                        чого почати.</p>
+                </div>
+                <div class="box solution">
+                    <h3 data-lang-ua="Рішення" data-lang-ru="Решение">Рішення</h3>
+                    <p data-lang-ua="Знайомство з НейроКлючами — це твій шанс. Це не магія, а нова методика, завдяки якій, працюючи зі своїм мозком, ти можеш отримати те життя, яке хочеш. І зробити перший крок до цього можна прямо зараз."
+                        data-lang-ru="Знакомство с НейрОКлючами — это твой шанс. Это не магия, а новая методика, благодаря которой, работая со своим мозгом, ты можешь получить ту жизнь, которую хочешь. И сделать первый шаг к этому можно прямо сейчас.">
+                        Знайомство з НейроКлючами — це твій шанс. Це не магія, а нова методика, завдяки якій, працюючи
+                        зі своїм мозком, ти можеш отримати те життя, яке хочеш. І зробити перший крок до цього можна
+                        прямо зараз.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="author-method">
+            <div class="container">
+                <div class="grid-item">
+                    <img src="images/nika-photo.png" alt="Фото Ніки Коробової" class="img-fluid">
+                    <div>
+                        <h2 data-lang-ua="Хто така НіКа?" data-lang-ru="Кто такая НиКа?">Хто така НіКа?</h2>
+                        <p data-lang-ua="Ніка Коробова — практикуючий психолог, езотерик, спеціаліст з інтелектуальної магії та співавтор унікальної методики «НейроКлючі» (ЦНК). Вона створила простий, але потужний інструмент, який змінює життя тисяч людей."
+                            data-lang-ru="Ника Коробова — практикующий психолог, эзотерик, специалист по интеллектуальной магии и соавтор уникальной методики «НейрОКлючи» (ЦНК). Она создала простой, но мощный инструмент, который меняет жизнь тысяч людей.">
+                            Ніка Коробова — практикуючий психолог, езотерик, спеціаліст з інтелектуальної магії та
+                            співавтор унікальної методики «НейроКлючі» (ЦНК). Вона створила простий, але потужний
+                            інструмент, який змінює життя тисяч людей.</p>
+                    </div>
+                </div>
+                <div class="grid-item reverse">
+                    <div>
+                        <h2 data-lang-ua="Що таке НейроКлючі?" data-lang-ru="Что такое НейрОКлючи?">Що таке НейроКлючі?
+                        </h2>
+                        <p data-lang-ua="НейроКлючі — це унікальна методика програмування мозку, яка дозволяє усвідомлено впливати на інформацію та реагувати на неї, щоб досягати бажаних результатів. Це інструмент для роботи з усвідомленням, який допомагає тобі „переписати“ негативні установки, що керують твоїм життям, та створити нові, позитивні моделі поведінки."
+                            data-lang-ru="НейрОКлючи — это уникальная методика программирования мозга, которая позволяет осознанно влиять на информацию и реагировать на нее, чтобы достигать желаемых результатов. Это инструмент для работы с осознанием который помогает тебе „переписать“ негативные установки, что  управляют твоей жизнью и создать новые, позитивные модели поведения.">
+                            НейроКлючі — це унікальна методика програмування мозку, яка дозволяє усвідомлено впливати на
+                            інформацію та реагувати на неї, щоб досягати бажаних результатів. Це інструмент для роботи з
+                            усвідомленням, який допомагає тобі „переписати“ негативні установки, що керують твоїм
+                            життям, та створити нові, позитивні моделі поведінки.</p>
+                    </div>
+                    <img src="images/neuro-connections.png" alt="Нейронні зв'язки мозку" class="img-fluid">
+                </div>
+            </div>
+        </section>
+
+        <section class="what-you-get">
+            <div class="container">
+                <h2 data-lang-ua="Твій перший крок до змін за 77 грн"
+                    data-lang-ru="Твой первый шаг к изменениям за 77 грн">Твій перший крок до змін за 77 грн</h2>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <h3 data-lang-ua="Один персональний НейроКлюч" data-lang-ru="Один персональный НейрОКлюч">Один
+                            персональний НейроКлюч</h3>
+                        <p data-lang-ua="Ключ, розроблений для вирішення твого конкретного запиту: будь то фінанси, стосунки чи здоров'я."
+                            data-lang-ru="Ключ, разработанный для решения твоего конкретного запроса: будь то финансы, отношения или здоровье.">
+                            Ключ, розроблений для вирішення твого конкретного запиту: будь то фінанси, стосунки чи
+                            здоров'я.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3 data-lang-ua="Детальна інструкція" data-lang-ru="Подробная инструкция">Детальна інструкція
+                        </h3>
+                        <p data-lang-ua="Коротка, але вичерпна інструкція, як правильно працювати з ключем, щоб отримати максимальний результат."
+                            data-lang-ru="Краткая, но исчерпывающая инструкция, как правильно работать с ключом, чтобы получить максимальный результат.">
+                            Коротка, але вичерпна інструкція, як правильно працювати з ключем, щоб отримати максимальний
+                            результат.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3 data-lang-ua="Доступ до чату" data-lang-ru="Доступ к чату">Доступ до чату</h3>
+                        <p data-lang-ua="Доступ до закритого чату, де ти зможеш поставити свої запитання та отримати підтримку."
+                            data-lang-ru="Доступ к закрытому чату, где ты сможешь задать свои вопросы и получить поддержку.">
+                            Доступ до закритого чату, де ти зможеш поставити свої запитання та отримати підтримку.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-price">
+            <div class="container">
+                <h2 data-lang-ua="Чому ми даємо це за 77 грн?" data-lang-ru="Почему мы даем это за 77 грн?">Чому ми
+                    даємо це за 77 грн?</h2>
+                <p data-lang-ua="Ми хочемо, щоб ти переконався (переконалася), що ця методика працює. Ця сума — твоя інвестиція в перший, простий, але важливий крок до усвідомлених змін. Це твій старт, щоб відчути силу НейроКлючів і зрозуміти, що системна робота над собою можлива і приносить результати."
+                    data-lang-ru="Мы хотим, чтобы ты убедился (убедилась), что эта методика работает. Эта сумма — твоя инвестиция в первый, простой, но важный шаг к осознанным изменениям. Это твой старт, чтобы почувствовать силу НейрОКлючей и понять, что системная работа над собой возможна и приносит результаты.">
+                    Ми хочемо, щоб ти переконався (переконалася), що ця методика працює. Ця сума — твоя інвестиція в
+                    перший, простий, але важливий крок до усвідомлених змін. Це твій старт, щоб відчути силу НейроКлючів
+                    і зрозуміти, що системна робота над собою можлива і приносить результати.</p>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2 data-lang-ua="Що кажуть ті, хто вже спробував?" data-lang-ru="Что говорят те, кто уже попробовал?">
+                    Що кажуть ті, хто вже спробував?</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <!-- <img src="images/review-1.jpg" alt="Фото клієнта"> -->
+                        <p data-lang-ua="«Ніколи не думала, що такі прості дії можуть так сильно змінити моє ставлення до грошей. Вже за тиждень побачила перші результати!»"
+                            data-lang-ru="«Никогда не думала, что такие простые действия могут так сильно изменить мое отношение к деньгам. Уже через неделю увидела первые результаты!»">
+                            «Ніколи не думала, що такі прості дії можуть так сильно змінити моє ставлення до грошей. Вже
+                            за тиждень побачила перші результати!»</p>
+                        <div class="author" data-lang-ua="Олена, 34 роки" data-lang-ru="Елена, 34 года">Олена, 34 роки
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <!-- <img src="images/review-2.jpg" alt="Фото клієнта"> -->
+                        <p data-lang-ua="«Був скептиком, але 77 грн – не гроші. Вирішив спробувати. Тепер я ваш постійний клієнт. Це реально працює!»"
+                            data-lang-ru="«Был скептиком, но 77 грн – не деньги. Решил попробовать. Теперь я ваш постоянный клиент. Это реально работает!»">
+                            «Був скептиком, але 77 грн – не гроші. Вирішив спробувати. Тепер я ваш постійний клієнт. Це
+                            реально працює!»</p>
+                        <div class="author" data-lang-ua="Максим, 41 рік" data-lang-ru="Максим, 41 год">Максим, 41 рік
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <!-- <img src="images/review-3.jpg" alt="Фото клієнта"> -->
+                        <p data-lang-ua="«Ключ на стосунки допоміг мені побачити ситуацію з іншого боку. Ми з чоловіком знову почали чути один одного. Дякую!»"
+                            data-lang-ru="«Ключ на отношения помог мне увидеть ситуацию с другой стороны. Мы с мужем снова начали слышать друг друга. Спасибо!»">
+                            «Ключ на стосунки допоміг мені побачити ситуацію з іншого боку. Ми з чоловіком знову почали
+                            чути один одного. Дякую!»</p>
+                        <div class="author" data-lang-ua="Ірина, 29 років" data-lang-ru="Ирина, 29 лет">Ірина, 29 років
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta" id="final-cta">
+            <div class="container">
+                <h2 data-lang-ua="Готові до змін?" data-lang-ru="Готовы к переменам?">Готові до змін?</h2>
+                <p data-lang-ua="Твій перший НейроКлюч за 77 грн вже чекає. Почни свій шлях до гармонії та успіху."
+                    data-lang-ru="Твой первый НейрОКлюч за 77 грн уже ждет. Начни свой путь к гармонии и успеху.">Твій
+                    перший НейроКлюч за 77 грн вже чекає. Почни свій шлях до гармонії та успіху.</p>
+                <a href="#" class="cta-button" data-lang-ua="Отримати свій персональний НейроКлюч за 77 грн"
+                    data-lang-ru="Получить свой персональный НейрОКлюч за 77 грн">Отримати свій персональний НейроКлюч
+                    за 77 грн</a>
+                <br>
+                <a href="https://t.me/your_telegram_contact" class="cta-button cta-button-secondary"
+                    data-lang-ua="Натискай сюди, якщо залишились питання"
+                    data-lang-ru="Жми сюда если остались вопросы">Натискай сюди, якщо залишились питання</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#" data-lang-ua="Політика конфіденційності" data-lang-ru="Политика конфиденциальности">Політика
+                    конфіденційності</a>
+                <a href="#" data-lang-ua="Умови використання" data-lang-ru="Условия использования">Умови
+                    використання</a>
+            </div>
+            <p>&copy; 2025 НейроКлючі. Всі права захищено.</p>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const langUaBtn = document.getElementById('lang-ua');
+            const langRuBtn = document.getElementById('lang-ru');
+            const translatableElements = document.querySelectorAll('[data-lang-ua]');
+
+            function switchLanguage(lang) {
+                translatableElements.forEach(el => {
+                    el.innerText = el.getAttribute(`data-lang-${lang}`);
+                });
+
+                if (lang === 'ua') {
+                    langUaBtn.classList.add('active');
+                    langRuBtn.classList.remove('active');
+                    document.documentElement.lang = 'uk';
+                } else {
+                    langRuBtn.classList.add('active');
+                    langUaBtn.classList.remove('active');
+                    document.documentElement.lang = 'ru';
+                }
+            }
+
+            langUaBtn.addEventListener('click', () => switchLanguage('ua'));
+            langRuBtn.addEventListener('click', () => switchLanguage('ru'));
+
+            // Встановлюємо мову за замовчуванням (Українська)
+            switchLanguage('ua');
+        });
+    </script>
+</body>
+
+</html>
